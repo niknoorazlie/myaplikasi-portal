@@ -1,0 +1,9 @@
+// Senarai aplikasi dalam portal. Tambah, buang atau ubah di sini sahaja.
+// ikon: emoji atau laluan gambar (contoh "ikon/mydiari.png")
+window.APPS = [
+  { nama: "MyDiari", url: "https://mydiari.my", ikon: "📔", kategori: "Peribadi", keterangan: "Diari online." },
+  { nama: "Visit Malaysia", url: "https://visitmalaysia.app", ikon: "🏝️", kategori: "Pelancongan", keterangan: "Platform pelancongan Malaysia." },
+  { nama: "MyChapter", url: "https://mychapter.my", ikon: "📚", kategori: "Peribadi", keterangan: "Rekod bacaan buku dan ebook." },
+  { nama: "MentalSihat", url: "https://mentalsihat.my", ikon: "💚", kategori: "Kesihatan", keterangan: "Kesedaran kesihatan mental." },
+  { nama: "Semasa", url: "https://semasa.my", ikon: "📰", kategori: "Berita", keterangan: "Portal berita semasa dalam dan luar negara." }
+];

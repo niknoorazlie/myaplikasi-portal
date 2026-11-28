@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyAplikasi</title>
+<meta name="description" content="Semua aplikasi di satu tempat.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1a1d29;--muted:#5d6377;--line:#e3e6ef;--accent:#2f5bea;--accent-soft:#e8eeff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1117;--card:#181b24;--text:#eef0f6;--muted:#9aa1b5;--line:#2a2f3d;--accent:#7c9bff;--accent-soft:#1f2740}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 16px 64px}
+header h1{margin:0;font-size:28px}
+header p{margin:4px 0 24px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+#cari{flex:1 1 240px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit}
+.chip{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);cursor:pointer;font:inherit}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+a.app{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none;transition:transform .12s,border-color .12s}
+a.app:hover,a.app:focus-visible{transform:translateY(-2px);border-color:var(--accent);outline:none}
+.ikon{flex:0 0 48px;height:48px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:26px;overflow:hidden}
+.ikon img{width:100%;height:100%;object-fit:cover}
+.app b{display:block}
+.app small{color:var(--muted)}
+.kosong{color:var(--muted);padding:24px 0}
+footer{margin-top:48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧩 MyAplikasi</h1>
+    <p>Semua aplikasi di satu tempat.</p>
+  </header>
+  <div class="bar">
+    <input id="cari" type="search" placeholder="Cari aplikasi..." aria-label="Cari aplikasi">
+  </div>
+  <div class="bar" id="kategori"></div>
+  <main class="grid" id="grid"></main>
+  <p class="kosong" id="kosong" hidden>Tiada aplikasi dijumpai.</p>
+  <footer>© <span id="tahun"></span> myaplikasi.my</footer>
+</div>
+<script src="apps.js"></script>
+<script>
+const apps = window.APPS || [];
+const grid = document.getElementById('grid'), cari = document.getElementById('cari');
+const katBox = document.getElementById('kategori'), kosong = document.getElementById('kosong');
+let kat = 'Semua';
+document.getElementById('tahun').textContent = new Date().getFullYear();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+['Semua', ...new Set(apps.map(a => a.kategori).filter(Boolean))].forEach(k => {
+  const b = document.createElement('button');
+  b.className = 'chip' + (k === kat ? ' on' : ''); b.textContent = k;
+  b.onclick = () => { kat = k; [...katBox.children].forEach(c => c.classList.toggle('on', c === b)); papar(); };
+  katBox.appendChild(b);
+});
+function papar() {
+  const q = cari.value.trim().toLowerCase();
+  const senarai = apps.filter(a => (kat === 'Semua' || a.kategori === kat) &&
+    (!q || (a.nama + ' ' + (a.keterangan || '')).toLowerCase().includes(q)));
+  grid.innerHTML = senarai.map(a => {
+    const ikon = /\.(png|jpe?g|svg|webp)$/i.test(a.ikon || '') ? `<img src="${esc(a.ikon)}" alt="">` : esc(a.ikon || '📦');
+    return `<a class="app" href="${esc(a.url)}" target="_blank" rel="noopener">
+      <span class="ikon">${ikon}</span><span><b>${esc(a.nama)}</b><small>${esc(a.keterangan)}</small></span></a>`;
+  }).join('');
+  kosong.hidden = senarai.length > 0;
+}
+cari.addEventListener('input', papar);
+papar();
+</script>
+</body>
+</html>
