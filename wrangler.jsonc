@@ -1,0 +1,8 @@
+// Konfigurasi Cloudflare Workers: portal ini laman statik sahaja.
+{
+  "name": "myaplikasi-portal",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "."
+  }
+}
