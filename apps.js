@@ -7,5 +7,6 @@ window.APPS = [
   { nama: "MentalSihat", url: "https://mentalsihat.my", ikon: "💚", kategori: "Kesihatan", keterangan: "Kesedaran kesihatan mental." },
   { nama: "Semasa", url: "https://semasa.my", ikon: "📰", kategori: "Berita", keterangan: "Portal berita semasa dalam dan luar negara." },
   { nama: "MyEbook", url: "https://myebook.my", ikon: "📖", kategori: "Buku", keterangan: "Platform ebook digital." },
-  { nama: "MyAffiliates", url: "https://myaffiliates.my", ikon: "🤝", kategori: "Perniagaan", keterangan: "Platform program affiliate." }
+  { nama: "MyAffiliates", url: "https://myaffiliates.my", ikon: "🤝", kategori: "Perniagaan", keterangan: "Platform program affiliate." },
+  { nama: "Ramadhan", url: "https://ramadhan.my", ikon: "🌙", kategori: "Agama", keterangan: "Info dan panduan bulan Ramadhan." }
 ];
