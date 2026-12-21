@@ -2,7 +2,7 @@
 
 ## Isi folder
 - `index.html`: halaman portal (grid aplikasi, carian, penapis kategori).
-- `apps.js`: senarai aplikasi. Ubah fail ini sahaja untuk tambah atau buang aplikasi.
+- `apps.js`: senarai aplikasi. Ubah fail ini sahaja untuk tambah atau buang aplikasi. Medan `warna` (kod hex, contoh `#db2777`) menentukan warna kad setiap aplikasi.
 
 ## Langkah 1: Tambah myaplikasi.my ke Cloudflare
 1. Log masuk https://dash.cloudflare.com, klik **Add a domain**, taip `myaplikasi.my`, pilih pelan **Free**.
