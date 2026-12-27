@@ -10,5 +10,7 @@ window.APPS = [
   { nama: "MyEbook", warna: "#d97706", url: "https://myebook.my", ikon: "📖", kategori: "Buku", keterangan: "Platform ebook digital." },
   { nama: "MyAffiliates", warna: "#0284c7", url: "https://myaffiliates.my", ikon: "🤝", kategori: "Perniagaan", keterangan: "Platform program affiliate." },
   { nama: "Ramadhan", warna: "#1e40af", url: "https://ramadhan.my", ikon: "🌙", kategori: "Agama", keterangan: "Info dan panduan bulan Ramadhan." },
-  { nama: "Cikguru", warna: "#ea580c", url: "https://cikguru.my", ikon: "🍎", kategori: "Pendidikan", keterangan: "Papan tugasan guru, percuma untuk semua guru Malaysia." }
+  { nama: "Cikguru", warna: "#ea580c", url: "https://cikguru.my", ikon: "🍎", kategori: "Pendidikan", keterangan: "Papan tugasan guru, percuma untuk semua guru Malaysia." },
+  { nama: "PKRJK", warna: "#86190f", url: "https://pkrjk.my", ikon: "👑", kategori: "Komuniti", keterangan: "Pertubuhan Kerabat Raja Jembal Kelantan: sejarah, salasilah dan keahlian." },
+  { nama: "Masjid Budi", warna: "#65a30d", url: "https://masjidbudi.my", ikon: "🕌", kategori: "Agama", keterangan: "Waktu solat, jadual kuliah, pengumuman dan infaq Masjid Budi, Bachok." }
 ];
